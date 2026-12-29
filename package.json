@@ -24,7 +24,7 @@
 	"devDependencies": {
 		"@sveltejs/adapter-vercel": "^6.3.5",
 		"@sveltejs/kit": "^2.70.4",
-		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@testing-library/jest-dom": "^7.0.1",
 		"@testing-library/svelte": "^4.2.3",
 		"@types/ws": "^8.18.2",
@@ -32,18 +32,18 @@
 		"jsdom": "^29.1.1",
 		"postcss": "^8.5.35",
 		"supabase": "^2.122.1",
-		"svelte": "^5.61.1",
-		"svelte-check": "^4.8.1",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
 		"tailwindcss": "^3.4.19",
 		"typescript": "^5.9.3",
-		"vite": "^8.4.4",
+		"vite": "^8.4.6",
 		"vitest": "^4.1.12"
 	},
 	"type": "module",
 	"dependencies": {
 		"@supabase/ssr": "^0.10.3",
-		"@supabase/supabase-js": "^2.120.1",
+		"@supabase/supabase-js": "^2.121.0",
 		"@vercel/analytics": "^1.6.1",
-		"ws": "^8.23.3"
+		"ws": "^8.23.4"
 	}
 }
