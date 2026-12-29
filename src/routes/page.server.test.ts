@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const listFilms = vi.fn();
-vi.mock("$lib/server/scraperClient", () => ({
+vi.mock("#lib/server/scraperClient.ts", () => ({
   listFilms: (...args: unknown[]) => listFilms(...args),
 }));
 
@@ -340,7 +340,7 @@ describe("root page load", () => {
       isAdmin: boolean;
       devMode: boolean;
     }) {
-      vi.doMock("$app/environment", () => ({ dev: devMode }));
+      vi.doMock("$app/env", () => ({ dev: devMode }));
       const { load: freshLoad } = await import("./+page.server");
 
       return freshLoad({

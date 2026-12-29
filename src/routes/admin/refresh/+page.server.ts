@@ -1,12 +1,12 @@
-import { requireAdmin } from '$lib/server/requireAdmin'
+import { requireAdmin } from '#lib/server/requireAdmin.ts'
 import {
     listFilms,
     refreshFilm,
     refreshAllFilms,
     scrapeMany,
     type ScraperFilm
-} from '$lib/server/scraperClient'
-import { diffServices } from '$lib/server/diffOffers'
+} from '#lib/server/scraperClient.ts'
+import { diffServices } from '#lib/server/diffOffers.ts'
 import type { Actions } from './$types'
 
 // The batch dry-run still goes through POST /api/scrape, which answers in

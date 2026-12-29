@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("$env/static/public", () => ({
+vi.mock("$app/env/public", () => ({
   PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321",
   PUBLIC_SUPABASE_PUBLISHABLE_KEY: "test-key",
 }));

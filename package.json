@@ -22,8 +22,8 @@
 		"db:types": "supabase gen types typescript > src/database.generated.types.ts"
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-vercel": "^6.3.5",
-		"@sveltejs/kit": "^2.70.4",
+		"@sveltejs/adapter-vercel": "^7.0.0",
+		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"@testing-library/jest-dom": "^8.0.0",
@@ -44,5 +44,14 @@
 		"@supabase/supabase-js": "^2.121.0",
 		"@vercel/analytics": "^2.0.1",
 		"ws": "^8.23.4"
+	},
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"overrides": {
+		"@vercel/analytics": {
+			"@sveltejs/kit": "$@sveltejs/kit"
+		}
 	}
 }

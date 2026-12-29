@@ -1,5 +1,5 @@
 import { error, fail, redirect } from '@sveltejs/kit'
-import { supabaseAdmin } from '$lib/server/supabaseAdmin'
+import { supabaseAdmin } from '#lib/server/supabaseAdmin.ts'
 import type { Actions, PageServerLoad } from './$types'
 import type { WatchedFilms } from '../../database.types'
 
