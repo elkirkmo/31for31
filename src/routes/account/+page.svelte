@@ -1,7 +1,7 @@
 <script lang="ts">
   import { enhance } from "$app/forms";
   import Button from "../../components/button.svelte";
-  import { displayFilmDate } from "$lib/filmDate";
+  import { displayFilmDate } from "#lib/filmDate.ts";
 
   export let data;
   export let form;

@@ -1,6 +1,6 @@
 <script>
   import { enhance } from "$app/forms";
-  import { dev } from "$app/environment";
+  import { dev } from '$app/env';
   import siteData from "../../data.json";
   export let form;
 

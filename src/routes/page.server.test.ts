@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const listFilms = vi.fn();
 const getLiked = vi.fn();
 const setLiked = vi.fn();
-vi.mock("$lib/server/scraperClient", () => ({
+vi.mock("#lib/server/scraperClient.ts", () => ({
   listFilms: (...args: unknown[]) => listFilms(...args),
   getLiked: (...args: unknown[]) => getLiked(...args),
   setLiked: (...args: unknown[]) => setLiked(...args),
@@ -352,7 +352,7 @@ describe("root page load", () => {
       isAdmin: boolean;
       devMode: boolean;
     }) {
-      vi.doMock("$app/environment", () => ({ dev: devMode }));
+      vi.doMock("$app/env", () => ({ dev: devMode }));
       const { load: freshLoad } = await import("./+page.server");
 
       return freshLoad({

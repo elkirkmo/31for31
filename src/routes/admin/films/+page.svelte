@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { displayFilmDate } from "$lib/filmDate";
+  import { displayFilmDate } from "#lib/filmDate.ts";
 
   export let data;
 </script>

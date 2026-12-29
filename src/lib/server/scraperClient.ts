@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private'
+import { SCRAPER_API_KEY } from '$app/env/private';
 
 const SCRAPER_BASE_URL = 'https://31for31scraper.vercel.app'
 
@@ -9,13 +9,13 @@ const SCRAPER_BASE_URL = 'https://31for31scraper.vercel.app'
 // authorised by RLS as the user, and proxying them would mean teaching the
 // scraper to verify user JWTs.
 //
-// The API key is read from $env/dynamic/private and must only ever be used
+// The API key is read from $app/env/private and must only ever be used
 // from server-side load functions and actions. It must never reach a
 // +page.ts or a component.
 
 export type ScraperResult<T> = { ok: true; data: T } | { ok: false; status: number; error: string }
 
-export type ScraperOffer = {
+export type ScraperOffer = { 
     name: string
     type: string
     price: number | null
@@ -84,8 +84,8 @@ export type FilmPatch = Partial<FilmCreate>
 function headers() {
     return {
         'Content-Type': 'application/json',
-        'X-API-Key': env.SCRAPER_API_KEY ?? ''
-    }
+        'X-API-Key': SCRAPER_API_KEY ?? ''
+    };
 }
 
 async function parseResult<T>(res: Response): Promise<ScraperResult<T>> {
@@ -188,11 +188,12 @@ export async function scrapeMany(films: ScrapeBatchFilm[]): Promise<ScraperResul
 // the caller can show the per-film error inline. Only a missing/invalid API
 // key (401) or unconfigured server (500) is a hard client error.
 export async function scrapeOne(title: string, url?: string): Promise<ScraperResult<FilmResult>> {
-    const params = new URLSearchParams({ title })
-    if (url) params.set('url', url)
+    const params = new URLSearchParams({ title });
 
-    const res = await fetch(`${SCRAPER_BASE_URL}/api/scrape?${params.toString()}`, { headers: headers() })
-    const body = await res.json().catch(() => ({}))
+    if (url) params.set('url', url);
+
+    const res = await fetch(`${SCRAPER_BASE_URL}/api/scrape?${params.toString()}`, { headers: headers() });
+    const body = await res.json().catch(() => ({}));
 
     if (res.status === 200 || res.status === 404 || res.status === 502) {
         return { ok: true, data: body as FilmResult }

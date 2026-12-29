@@ -1,5 +1,5 @@
-import { requireAdmin } from '$lib/server/requireAdmin'
-import { createFilm } from '$lib/server/scraperClient'
+import { requireAdmin } from '#lib/server/requireAdmin.ts'
+import { createFilm } from '#lib/server/scraperClient.ts'
 import type { Actions } from './$types'
 
 export const actions: Actions = {

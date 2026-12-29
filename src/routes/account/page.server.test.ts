@@ -20,7 +20,7 @@ type ActionFailure = { status: number; data: { error: string } } | undefined;
 async function importRoute() {
   vi.resetModules();
   deleteUser = vi.fn(async () => ({ error: null }));
-  vi.doMock("$lib/server/supabaseAdmin", () => ({
+  vi.doMock("#lib/server/supabaseAdmin.ts", () => ({
     supabaseAdmin: { auth: { admin: { deleteUser } } },
   }));
   const mod = await import("./+page.server");

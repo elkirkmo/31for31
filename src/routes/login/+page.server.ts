@@ -1,13 +1,15 @@
-import { redirect } from '@sveltejs/kit'
-import { env } from '$env/dynamic/private'
-import { dev } from '$app/environment'
-import type { Actions, PageServerLoad } from './$types'
+import { redirect } from '@sveltejs/kit';
+import { DEV_LOGIN_EMAIL, DEV_LOGIN_PASSWORD } from '$app/env/private';
+import { dev } from '$app/env';
+import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals: { safeGetSession } }) => {
-    const { session } = await safeGetSession()
-    if (session) throw redirect(303, '/')
-    return {}
-}
+    const { session } = await safeGetSession();
+
+    if (session) throw redirect(303, '/');
+
+    return {};
+};
 
 export const actions: Actions = {
     magicLink: async ({ request, locals: { supabase }, url }) => {
@@ -26,7 +28,6 @@ export const actions: Actions = {
     devLogin: async ({ locals: { supabase } }) => {
         if (!dev) return { error: 'Dev login is not available.' }
 
-        const { DEV_LOGIN_EMAIL, DEV_LOGIN_PASSWORD } = env
         if (!DEV_LOGIN_EMAIL || !DEV_LOGIN_PASSWORD) {
             return { error: 'Dev login is not configured. Set DEV_LOGIN_EMAIL and DEV_LOGIN_PASSWORD in .env.local.' }
         }

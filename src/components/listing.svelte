@@ -2,7 +2,7 @@
   import { enhance } from "$app/forms";
   import { cubicOut } from "svelte/easing";
   import Button from "./button.svelte";
-  import { displayFilmDate } from "$lib/filmDate";
+  import { displayFilmDate } from "#lib/filmDate.ts";
 
   export let date: string;
   export let title: string;

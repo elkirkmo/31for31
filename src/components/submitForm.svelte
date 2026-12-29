@@ -33,11 +33,8 @@
     class="btn bg-green text-white font-bold py-2 px-4 rounded-full inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
   >
     {#if busy}
-      <!-- border-t-[transparent] is an arbitrary value on purpose: the
-           Tailwind config replaces the palette with green/white/black, so
-           border-t-transparent would silently generate nothing. -->
       <span
-        class="inline-block w-4 h-4 border-2 border-white border-t-[transparent] rounded-full animate-spin"
+        class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"
         aria-hidden="true"
       ></span>
       {busyLabel}
