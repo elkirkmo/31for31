@@ -9,6 +9,11 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # SvelteKit 3 validates declared env vars (src/env.js) whenever Vite
+    # starts, so tests need them as well as svelte-check.
+    env:
+      PUBLIC_SUPABASE_URL: "https://example.supabase.co"
+      PUBLIC_SUPABASE_PUBLISHABLE_KEY: "placeholder"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,7 +22,4 @@ jobs:
           cache: "npm"
       - run: npm ci
       - run: npm run check
-        env:
-          PUBLIC_SUPABASE_URL: "https://example.supabase.co"
-          PUBLIC_SUPABASE_PUBLISHABLE_KEY: "placeholder"
       - run: npm test
