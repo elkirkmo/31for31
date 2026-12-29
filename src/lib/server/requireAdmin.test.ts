@@ -25,7 +25,7 @@ describe('requireAdmin', () => {
     })
 
     it('redirects to /login when not logged in', async () => {
-        vi.doMock('$app/environment', () => ({ dev: false }))
+        vi.doMock('$app/env', () => ({ dev: false }))
         const { requireAdmin } = await import('./requireAdmin')
         const { locals } = fakeLocals({ user: null })
 
@@ -40,7 +40,7 @@ describe('requireAdmin', () => {
     })
 
     it('throws 403 for a logged-in non-admin when not in dev', async () => {
-        vi.doMock('$app/environment', () => ({ dev: false }))
+        vi.doMock('$app/env', () => ({ dev: false }))
         const { requireAdmin } = await import('./requireAdmin')
         const { locals } = fakeLocals({ isAdmin: false })
 
@@ -54,7 +54,7 @@ describe('requireAdmin', () => {
     })
 
     it('passes through for a logged-in admin when not in dev', async () => {
-        vi.doMock('$app/environment', () => ({ dev: false }))
+        vi.doMock('$app/env', () => ({ dev: false }))
         const { requireAdmin } = await import('./requireAdmin')
         const { locals } = fakeLocals({ isAdmin: true })
 
@@ -62,7 +62,7 @@ describe('requireAdmin', () => {
     })
 
     it('bypasses the admin check for a logged-in non-admin in dev', async () => {
-        vi.doMock('$app/environment', () => ({ dev: true }))
+        vi.doMock('$app/env', () => ({ dev: true }))
         const { requireAdmin } = await import('./requireAdmin')
         const { locals, from } = fakeLocals({ isAdmin: false })
 
@@ -71,7 +71,7 @@ describe('requireAdmin', () => {
     })
 
     it('still requires login in dev', async () => {
-        vi.doMock('$app/environment', () => ({ dev: true }))
+        vi.doMock('$app/env', () => ({ dev: true }))
         const { requireAdmin } = await import('./requireAdmin')
         const { locals } = fakeLocals({ user: null })
 

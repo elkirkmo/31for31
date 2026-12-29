@@ -1,13 +1,13 @@
 import { error } from '@sveltejs/kit'
-import { requireAdmin } from '$lib/server/requireAdmin'
+import { requireAdmin } from '#lib/server/requireAdmin.ts'
 import {
     getFilm,
     updateFilm,
     deleteFilm,
     refreshFilm,
     scrapeOne
-} from '$lib/server/scraperClient'
-import { diffServices } from '$lib/server/diffOffers'
+} from '#lib/server/scraperClient.ts'
+import { diffServices } from '#lib/server/diffOffers.ts'
 import type { Actions } from './$types'
 
 export async function load({ params, locals }: { params: { id: string }; locals: App.Locals }) {

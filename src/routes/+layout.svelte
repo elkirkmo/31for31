@@ -1,17 +1,17 @@
 <script>
-  import { dev } from "$app/environment";
+  import { dev } from '$app/env';
   import BgSmoke from "../components/bg-smoke.svelte";
   import Footer from "../components/footer.svelte";
   import { enhance } from "$app/forms";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import "../app.css";
 
-  export let data;
+  let { data, children } = $props();
 </script>
 
 <div class="min-h-screen flex flex-col max-w-3xl mx-auto px-4">
   <header class="flex justify-between py-4">
-    {#if $page.url.pathname !== '/'}
+    {#if page.url.pathname !== '/'}
       <a href="/" class="text-sm text-green underline">← Home</a>
     {:else}
       <span></span>
@@ -36,7 +36,7 @@
     </div>
   </header>
   <main class="flex-1">
-    <slot />
+    {@render children()}
   </main>
   <Footer />
 </div>

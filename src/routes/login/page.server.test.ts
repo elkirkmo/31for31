@@ -6,7 +6,7 @@ describe('devLogin action', () => {
     })
 
     it('returns an error and does not attempt sign-in when dev is false', async () => {
-        vi.doMock('$app/environment', () => ({ dev: false }))
+        vi.doMock('$app/env', () => ({ dev: false }))
         const { actions } = await import('./+page.server')
 
         const signInWithPassword = vi.fn()

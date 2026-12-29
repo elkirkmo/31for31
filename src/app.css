@@ -1,6 +1,24 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/* Replaces Tailwind's palette and fonts outright (as the v3 config did), so
+   only these colours and the display font exist as utilities. */
+@theme {
+  --color-*: initial;
+  --color-green: #66cc33;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --font-*: initial;
+  --font-display: Vollkorn, serif;
+}
+
+/* Tailwind 3's preflight gave buttons a pointer cursor; 4's doesn't. */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 body {
     background-color: black;

@@ -1,11 +1,11 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 
-vi.mock('$lib/server/requireAdmin', () => ({
+vi.mock('#lib/server/requireAdmin.ts', () => ({
     requireAdmin: vi.fn(async () => ({ user: { id: 'admin-1' } }))
 }))
 
 const createFilm = vi.fn()
-vi.mock('$lib/server/scraperClient', () => ({
+vi.mock('#lib/server/scraperClient.ts', () => ({
     createFilm: (...args: unknown[]) => createFilm(...args)
 }))
 

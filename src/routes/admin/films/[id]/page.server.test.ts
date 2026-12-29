@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { isHttpError } from '@sveltejs/kit'
 
-vi.mock('$lib/server/requireAdmin', () => ({
+vi.mock('#lib/server/requireAdmin.ts', () => ({
     requireAdmin: vi.fn(async () => ({ user: { id: 'admin-1' } }))
 }))
 
@@ -10,7 +10,7 @@ const updateFilm = vi.fn()
 const deleteFilm = vi.fn()
 const refreshFilm = vi.fn()
 const scrapeOne = vi.fn()
-vi.mock('$lib/server/scraperClient', () => ({
+vi.mock('#lib/server/scraperClient.ts', () => ({
     getFilm: (...a: unknown[]) => getFilm(...a),
     updateFilm: (...a: unknown[]) => updateFilm(...a),
     deleteFilm: (...a: unknown[]) => deleteFilm(...a),

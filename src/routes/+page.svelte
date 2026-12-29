@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { dev } from "$app/environment";
+  import { dev } from '$app/env';
   import { inject } from "@vercel/analytics";
 
   inject({ mode: dev ? "development" : "production" });
@@ -9,8 +9,8 @@
   import Filter from "../components/filter.svelte";
   import ProgressBar from "../components/progressBar.svelte";
   import siteData from "../data.json";
-  import { collectFilterOptions } from "$lib/services";
-  import { readStoredYear, storeYear } from "$lib/yearPreference";
+  import { collectFilterOptions } from "#lib/services.ts";
+  import { readStoredYear, storeYear } from "#lib/yearPreference.ts";
 
   export let data;
 
@@ -40,7 +40,7 @@
   // year has no offers (placeholders), it's an empty selection that marks
   // every film on the site "Streaming unavailable". Clearing to undefined
   // lets the new Filter fall back to selecting all of this year's options.
-  $: selectedYear, resetFilterSelection();
+  $: (selectedYear, resetFilterSelection());
 
   function resetFilterSelection() {
     selectedServices = undefined;
@@ -84,7 +84,12 @@
     name="description"
     content="Where to stream the 31 for 31 Halloween Movies selected by Ed and Henry from Last Podcast on the Left."
   />
-  <meta property="og:title" content="31 for 31 — Halloween Movies" />
+
+  <meta
+    property="og:title"
+    content="31 for 31 — Halloween Movies"
+  />
+
   <meta
     property="og:description"
     content="Where to stream Ed and Henry's 31 for 31 Halloween picks."
@@ -169,7 +174,7 @@
     <button
       type="button"
       class="text-green underline"
-      on:click={() => (hideWatched = false)}>Show them again</button
-    >
+      on:click={() => hideWatched = false}
+    >Show them again</button>
   </p>
 {/if}

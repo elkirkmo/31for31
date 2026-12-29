@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit'
-import { requireAdmin } from '$lib/server/requireAdmin'
-import { listFilms } from '$lib/server/scraperClient'
+import { requireAdmin } from '#lib/server/requireAdmin.ts'
+import { listFilms } from '#lib/server/scraperClient.ts'
 
 export type FilmListEntry = {
     id: number
