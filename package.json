@@ -41,9 +41,9 @@
 	},
 	"type": "module",
 	"dependencies": {
-		"@supabase/ssr": "^0.10.3",
+		"@supabase/ssr": "^0.12.7",
 		"@supabase/supabase-js": "^2.121.0",
-		"@vercel/analytics": "^1.6.1",
+		"@vercel/analytics": "^2.0.1",
 		"ws": "^8.23.4"
 	}
 }
